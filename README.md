@@ -1,1 +1,1 @@
-#GitOps Infrastructure & Kubernetes Manifests
+# GitOps Infrastructure & Kubernetes Manifests
