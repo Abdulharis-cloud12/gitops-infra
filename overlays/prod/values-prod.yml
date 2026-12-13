@@ -1,0 +1,31 @@
+environment: prod
+
+frontend:
+  replicaCount: 2
+  resources:
+    requests:
+      cpu: 100m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+backend:
+  replicaCount: 2
+  appVersion: "v1.0.0"
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 300m
+      memory: 256Mi
+
+redis:
+  storageSize: 512Mi
+
+ingress:
+  enabled: true
+  className: nginx
+  host: localhost
+  path: /
