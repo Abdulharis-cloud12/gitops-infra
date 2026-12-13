@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gitops-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Abdulharis-cloud12/gitops-infra.git
+    targetRevision: main
+    path: charts/microservices-app
+    helm:
+      valueFiles:
+        - ../../overlays/dev/values-dev.yml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
