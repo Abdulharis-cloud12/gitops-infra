@@ -1,6 +1,10 @@
 environment: dev
 
 frontend:
+  image:
+    repository: ghcr.io/abdulharis-cloud12/gitops-frontend
+    tag: latest
+    pullPolicy: Always
   replicaCount: 1
   resources:
     requests:
@@ -11,6 +15,10 @@ frontend:
       memory: 128Mi
 
 backend:
+  image:
+    repository: ghcr.io/abdulharis-cloud12/gitops-backend
+    tag: latest
+    pullPolicy: Always
   replicaCount: 1
   appVersion: "v1.0.0-dev"
   resources:
@@ -29,3 +37,4 @@ ingress:
   className: nginx
   host: dev.localhost
   path: /
+
