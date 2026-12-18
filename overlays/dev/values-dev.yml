@@ -38,3 +38,5 @@ ingress:
   host: dev.localhost
   path: /
 
+hpa:
+  enabled: false

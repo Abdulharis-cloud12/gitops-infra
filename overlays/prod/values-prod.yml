@@ -38,3 +38,8 @@ ingress:
   host: localhost
   path: /
 
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPU: 70
