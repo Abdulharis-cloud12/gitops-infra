@@ -1,0 +1,24 @@
+name: Validate Helm & K8s Manifests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  helm-lint:
+    name: Helm Lint (dev & prod)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout gitops-infra
+        uses: actions/checkout@v4
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+
+      - name: Lint base chart with dev values
+        run: helm lint charts/microservices-app -f overlays/dev/values-dev.yml
+
+      - name: Lint base chart with prod values
+        run: helm lint charts/microservices-app -f overlays/prod/values-prod.yml
